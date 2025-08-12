@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Página Offline com Service Worker</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <h1>Exemplo de Service Worker</h1>
+    <p>
+      Esta página e seus recursos (CSS, JS, imagem) estão sendo servidos por um
+      Service Worker.
+    </p>
+    <p>
+      Tente ficar offline nas ferramentas de desenvolvedor e recarregar a página!
+    </p>
+    <img
+      src="https://fastly.picsum.photos/id/237/200/300.jpg?hmac=TmmQSbShHz9CdQm0NkEjx1Dyh_Y984R9LpNrpvH2D_U"
+      alt="Imagem de Exemplo"
+    />
+
+    <hr style="margin: 2rem 0" />
+
+    <h2>Teste de Notificação Push</h2>
+    <p>
+      Clique no botão abaixo para permitir notificações. Depois, feche esta aba.
+      Você deverá receber uma notificação em 30 segundos.
+    </p>
+    <button id="notify-btn" style="padding: 10px; font-size: 1em">
+      Permitir e Agendar Notificação
+    </button>
+    <p id="notify-status" style="margin-top: 1rem; font-style: italic"></p>
+
+    <script src="main.js"></script>
+  </body>
+</html>

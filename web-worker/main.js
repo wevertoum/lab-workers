@@ -32,6 +32,11 @@ workerBtn.addEventListener("click", () => {
 	resultEl.textContent =
 		"Iniciando com Web Worker... A UI continua responsiva!";
 
+	console.log("Worker: Mensagem recebida da thread principal:", e.data);
+
+	const currentPath = window.location.href;
+	console.log("Worker: Caminho atual:", currentPath);
+
 	const myWorker = new Worker("worker.js");
 
 	myWorker.postMessage("start");
