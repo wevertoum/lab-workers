@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Web Worker em Ação</title>
+    <style>
+      body { font-family: sans-serif; padding: 20px; }
+      #loader {
+        width: 50px;
+        height: 50px;
+        border: 5px solid #f3f3f3;
+        border-top: 5px solid #3498db;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin: 20px 0;
+      }
+      .buttons-container {
+        display: flex; 
+        flex-direction: column;
+        gap: 10px; 
+      }
+      .loading-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      button { padding: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Teste de Performance com e sem Web Worker</h1>
+    <p>
+      Clique nos botões e observe a animação e o contador. Se eles pararem, a página congelou!
+    </p>
+    
+    <h2>Contador: <span id="counter">10</span></h2>
+
+    <div class="buttons-container">
+      <button id="main-thread-btn">Rodar Cálculo Pesado (Trava a UI)</button>
+      <button id="worker-btn">Rodar com Web Worker (Não Trava)</button>
+      <button onclick="console.log('teste')">Log genérico para testar</button>
+    </div>
+
+    <div class="loading-container">
+      <div id="loader"></div>
+    </div>
+
+    <h2>Resultado: <span id="result">Aguardando cálculo...</span></h2>
+
+    <script src="main.js"></script>
+  </body>
+</html>
